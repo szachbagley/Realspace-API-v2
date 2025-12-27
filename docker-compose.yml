@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Realspace-API-v2/Dockerfile
+    container_name: realspace-api
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Server=db;Port=3306;Database=realspace_db;User=realspace_user;Password=realspace_password;
+      - Jwt__Secret=your-super-secret-key-change-this-in-production-minimum-32-characters
+      - Jwt__Issuer=RealspaceAPI
+      - Jwt__Audience=RealspaceApp
+      - Jwt__ExpirationDays=30
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - realspace-network
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: realspace-db
+    ports:
+      - "3307:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=realspace_db
+      - MYSQL_USER=realspace_user
+      - MYSQL_PASSWORD=realspace_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - realspace-network
+    restart: unless-stopped
+
+networks:
+  realspace-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
