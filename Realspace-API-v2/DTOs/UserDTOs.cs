@@ -72,3 +72,15 @@ public class AuthResponse
     public string Token { get; set; } = string.Empty;
     public UserResponse User { get; set; } = null!;
 }
+
+// Error response DTO to match iOS frontend expectations
+public class ApiError
+{
+    public bool Error { get; set; } = true;
+    public string Reason { get; set; } = string.Empty;
+
+    public ApiError(string reason)
+    {
+        Reason = reason;
+    }
+}

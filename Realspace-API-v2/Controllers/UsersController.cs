@@ -24,7 +24,7 @@ public class UsersController : ControllerBase
         var user = await _context.Users.FindAsync(userId);
         if (user == null)
         {
-            return NotFound(new { message = "User not found" });
+            return NotFound(new ApiError("User not found"));
         }
 
         return Ok(new UserResponse
@@ -56,7 +56,7 @@ public class UsersController : ControllerBase
         var user = await _context.Users.FindAsync(userId);
         if (user == null)
         {
-            return NotFound(new { message = "User not found" });
+            return NotFound(new ApiError("User not found"));
         }
 
         if (request.DisplayName != null)
@@ -101,7 +101,7 @@ public class UsersController : ControllerBase
         var user = await _context.Users.FindAsync(userId);
         if (user == null)
         {
-            return NotFound(new { message = "User not found" });
+            return NotFound(new ApiError("User not found"));
         }
 
         var posts = await _context.Posts

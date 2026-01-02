@@ -49,6 +49,7 @@ public class ListController : ControllerBase
             Id = li.Id,
             Action = li.Action,
             Subject = li.Subject,
+            IsPublic = li.IsPublic,
             CreatedAt = li.CreatedAt
         }).ToList();
 
@@ -68,7 +69,8 @@ public class ListController : ControllerBase
         {
             UserId = currentUserId.Value,
             Action = request.Action,
-            Subject = request.Subject
+            Subject = request.Subject,
+            IsPublic = request.IsPublic
         };
 
         _context.ListItems.Add(listItem);
@@ -79,6 +81,7 @@ public class ListController : ControllerBase
             Id = listItem.Id,
             Action = listItem.Action,
             Subject = listItem.Subject,
+            IsPublic = listItem.IsPublic,
             CreatedAt = listItem.CreatedAt
         });
     }
@@ -96,7 +99,7 @@ public class ListController : ControllerBase
 
         if (listItem == null)
         {
-            return NotFound(new { message = "List item not found" });
+            return NotFound(new ApiError("List item not found"));
         }
 
         if (listItem.UserId != currentUserId.Value)

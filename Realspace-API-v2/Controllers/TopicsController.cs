@@ -58,7 +58,7 @@ public class TopicsController : ControllerBase
 
         if (topic == null)
         {
-            return NotFound(new { message = "Topic not found" });
+            return NotFound(new ApiError("Topic not found"));
         }
 
         return Ok(new TopicResponse
@@ -108,7 +108,7 @@ public class TopicsController : ControllerBase
         var topic = await _context.Topics.FindAsync(topicId);
         if (topic == null)
         {
-            return NotFound(new { message = "Topic not found" });
+            return NotFound(new ApiError("Topic not found"));
         }
 
         var posts = await _context.TopicPosts
@@ -159,7 +159,7 @@ public class TopicsController : ControllerBase
         var topic = await _context.Topics.FindAsync(topicId);
         if (topic == null)
         {
-            return NotFound(new { message = "Topic not found" });
+            return NotFound(new ApiError("Topic not found"));
         }
 
         var user = await _context.Users.FindAsync(currentUserId.Value);

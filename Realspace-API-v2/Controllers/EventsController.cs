@@ -67,7 +67,7 @@ public class EventsController : ControllerBase
 
         if (eventEntity == null)
         {
-            return NotFound(new { message = "Event not found" });
+            return NotFound(new ApiError("Event not found"));
         }
 
         return Ok(new EventResponse
@@ -102,7 +102,7 @@ public class EventsController : ControllerBase
         var entity = await _context.Entities.FindAsync(request.EntityId);
         if (entity == null)
         {
-            return BadRequest(new { message = "Entity not found" });
+            return BadRequest(new ApiError("Entity not found"));
         }
 
         var eventEntity = new Event
@@ -153,7 +153,7 @@ public class EventsController : ControllerBase
 
         if (eventEntity == null)
         {
-            return NotFound(new { message = "Event not found" });
+            return NotFound(new ApiError("Event not found"));
         }
 
         if (request.Name != null)

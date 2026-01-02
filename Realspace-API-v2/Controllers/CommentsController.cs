@@ -36,7 +36,7 @@ public class CommentsController : ControllerBase
         var post = await _context.Posts.FindAsync(postId);
         if (post == null)
         {
-            return NotFound(new { message = "Post not found" });
+            return NotFound(new ApiError("Post not found"));
         }
 
         var comments = await _context.Comments
@@ -69,7 +69,7 @@ public class CommentsController : ControllerBase
         var topicPost = await _context.TopicPosts.FindAsync(topicPostId);
         if (topicPost == null)
         {
-            return NotFound(new { message = "Topic post not found" });
+            return NotFound(new ApiError("Topic post not found"));
         }
 
         var comments = await _context.Comments
@@ -109,7 +109,7 @@ public class CommentsController : ControllerBase
         var post = await _context.Posts.FindAsync(postId);
         if (post == null)
         {
-            return NotFound(new { message = "Post not found" });
+            return NotFound(new ApiError("Post not found"));
         }
 
         var user = await _context.Users.FindAsync(currentUserId.Value);
@@ -157,7 +157,7 @@ public class CommentsController : ControllerBase
         var topicPost = await _context.TopicPosts.FindAsync(topicPostId);
         if (topicPost == null)
         {
-            return NotFound(new { message = "Topic post not found" });
+            return NotFound(new ApiError("Topic post not found"));
         }
 
         var user = await _context.Users.FindAsync(currentUserId.Value);
@@ -206,7 +206,7 @@ public class CommentsController : ControllerBase
 
         if (comment == null)
         {
-            return NotFound(new { message = "Comment not found" });
+            return NotFound(new ApiError("Comment not found"));
         }
 
         if (comment.AuthorId != currentUserId.Value)

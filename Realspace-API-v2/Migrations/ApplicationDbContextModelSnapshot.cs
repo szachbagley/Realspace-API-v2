@@ -159,6 +159,10 @@ namespace Realspace_API_v2.Migrations
                         .HasColumnType("datetime(6)")
                         .HasColumnName("created_at");
 
+                    b.Property<bool>("IsPublic")
+                        .HasColumnType("tinyint(1)")
+                        .HasColumnName("is_public");
+
                     b.Property<string>("Subject")
                         .IsRequired()
                         .HasMaxLength(255)

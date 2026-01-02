@@ -28,13 +28,13 @@ public class AuthController : ControllerBase
         // Check if username already exists
         if (await _context.Users.AnyAsync(u => u.Username == request.Username))
         {
-            return BadRequest(new { message = "Username already exists" });
+            return BadRequest(new ApiError("Username already exists"));
         }
 
         // Check if email already exists
         if (await _context.Users.AnyAsync(u => u.Email == request.Email))
         {
-            return BadRequest(new { message = "Email already exists" });
+            return BadRequest(new ApiError("Email already exists"));
         }
 
         var user = new User
@@ -73,7 +73,7 @@ public class AuthController : ControllerBase
 
         if (user == null || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
         {
-            return Unauthorized(new { message = "Invalid email or password" });
+            return Unauthorized(new ApiError("Invalid email or password"));
         }
 
         var token = _jwtService.GenerateToken(user);

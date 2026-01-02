@@ -77,7 +77,7 @@ public class PostsController : ControllerBase
 
         if (post == null)
         {
-            return NotFound(new { message = "Post not found" });
+            return NotFound(new ApiError("Post not found"));
         }
 
         return Ok(new PostResponse
@@ -168,7 +168,7 @@ public class PostsController : ControllerBase
 
         if (post == null)
         {
-            return NotFound(new { message = "Post not found" });
+            return NotFound(new ApiError("Post not found"));
         }
 
         if (post.AuthorId != currentUserId.Value)
@@ -223,7 +223,7 @@ public class PostsController : ControllerBase
 
         if (post == null)
         {
-            return NotFound(new { message = "Post not found" });
+            return NotFound(new ApiError("Post not found"));
         }
 
         if (post.AuthorId != currentUserId.Value)
@@ -255,7 +255,7 @@ public class PostsController : ControllerBase
 
         if (post == null)
         {
-            return NotFound(new { message = "Post not found" });
+            return NotFound(new ApiError("Post not found"));
         }
 
         // Check if already liked
@@ -264,7 +264,7 @@ public class PostsController : ControllerBase
 
         if (existingLike != null)
         {
-            return BadRequest(new { message = "Already liked this post" });
+            return BadRequest(new ApiError("Already liked this post"));
         }
 
         var like = new PostUserLike
@@ -316,7 +316,7 @@ public class PostsController : ControllerBase
 
         if (post == null)
         {
-            return NotFound(new { message = "Post not found" });
+            return NotFound(new ApiError("Post not found"));
         }
 
         var existingLike = await _context.PostUserLikes
@@ -324,7 +324,7 @@ public class PostsController : ControllerBase
 
         if (existingLike == null)
         {
-            return BadRequest(new { message = "Not liked yet" });
+            return BadRequest(new ApiError("Not liked yet"));
         }
 
         _context.PostUserLikes.Remove(existingLike);

@@ -24,6 +24,9 @@ public class ListItem
     [MaxLength(255)]
     public string Subject { get; set; } = string.Empty;
 
+    [Column("is_public")]
+    public bool IsPublic { get; set; } = false;
+
     [Column("created_at")]
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 

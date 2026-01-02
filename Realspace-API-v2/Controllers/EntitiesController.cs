@@ -59,7 +59,7 @@ public class EntitiesController : ControllerBase
 
         if (entity == null)
         {
-            return NotFound(new { message = "Entity not found" });
+            return NotFound(new ApiError("Entity not found"));
         }
 
         return Ok(new EntityResponse
@@ -120,7 +120,7 @@ public class EntitiesController : ControllerBase
 
         if (entity == null)
         {
-            return NotFound(new { message = "Entity not found" });
+            return NotFound(new ApiError("Entity not found"));
         }
 
         if (request.Name != null)

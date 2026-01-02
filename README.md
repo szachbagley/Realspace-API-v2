@@ -75,7 +75,7 @@ The API will be available at:
    dotnet run
    ```
 
-4. The API will be available at `http://localhost:5235`
+4. The API will be available at `http://localhost:8080` (matching the iOS frontend's expected URL)
 
 ## Project Structure
 
@@ -365,6 +365,28 @@ Authorization: Bearer <token>
 | POST   | `/`             | Yes  | Add to list      |
 | DELETE | `/{listItemId}` | Yes  | Remove from list |
 
+**Create List Item Request:**
+
+```json
+{
+  "action": "watch",
+  "subject": "Inception",
+  "isPublic": true
+}
+```
+
+**List Item Response:**
+
+```json
+{
+  "id": "uuid",
+  "action": "watch",
+  "subject": "Inception",
+  "isPublic": true,
+  "createdAt": "2025-01-01T00:00:00Z"
+}
+```
+
 ### Response Codes
 
 | Code | Description                          |
@@ -377,6 +399,17 @@ Authorization: Bearer <token>
 | 403  | Forbidden (not owner of resource)    |
 | 404  | Not Found                            |
 | 500  | Internal Server Error                |
+
+### Error Response Format
+
+All error responses follow this format to match the iOS frontend expectations:
+
+```json
+{
+  "error": true,
+  "reason": "Description of what went wrong"
+}
+```
 
 ## Docker
 

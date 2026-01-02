@@ -43,7 +43,7 @@ public class TopicPostsController : ControllerBase
 
         if (topicPost == null)
         {
-            return NotFound(new { message = "Topic post not found" });
+            return NotFound(new ApiError("Topic post not found"));
         }
 
         return Ok(new TopicPostResponse
@@ -89,7 +89,7 @@ public class TopicPostsController : ControllerBase
 
         if (topicPost == null)
         {
-            return NotFound(new { message = "Topic post not found" });
+            return NotFound(new ApiError("Topic post not found"));
         }
 
         if (topicPost.AuthorId != currentUserId.Value)
@@ -138,7 +138,7 @@ public class TopicPostsController : ControllerBase
 
         if (topicPost == null)
         {
-            return NotFound(new { message = "Topic post not found" });
+            return NotFound(new ApiError("Topic post not found"));
         }
 
         if (topicPost.AuthorId != currentUserId.Value)
@@ -171,7 +171,7 @@ public class TopicPostsController : ControllerBase
 
         if (topicPost == null)
         {
-            return NotFound(new { message = "Topic post not found" });
+            return NotFound(new ApiError("Topic post not found"));
         }
 
         var existingLike = await _context.TopicPostUserLikes
@@ -179,7 +179,7 @@ public class TopicPostsController : ControllerBase
 
         if (existingLike != null)
         {
-            return BadRequest(new { message = "Already liked this topic post" });
+            return BadRequest(new ApiError("Already liked this topic post"));
         }
 
         var like = new TopicPostUserLike
@@ -235,7 +235,7 @@ public class TopicPostsController : ControllerBase
 
         if (topicPost == null)
         {
-            return NotFound(new { message = "Topic post not found" });
+            return NotFound(new ApiError("Topic post not found"));
         }
 
         var existingLike = await _context.TopicPostUserLikes
@@ -243,7 +243,7 @@ public class TopicPostsController : ControllerBase
 
         if (existingLike == null)
         {
-            return BadRequest(new { message = "Not liked yet" });
+            return BadRequest(new ApiError("Not liked yet"));
         }
 
         _context.TopicPostUserLikes.Remove(existingLike);
